@@ -8,10 +8,10 @@ from unittest.mock import patch
 # mocking the output of get_birds, we're just trusting that the BirdsService
 # will return small birds. If BirdsService get_birds breaks during a refactor,
 # our test would never catch it.
-@patch("BirdsService.get_birds", returns=[
+@patch("pyact.colors.BirdService.get_birds", return_value=[
     Bird(species="ruby_throated_hummingbird", count=18, wingspan_cm=11, colors=["green", "red"]),
 ])
-def test_get_small_birds_by_color_count_filters_by_wingspan():
+def test_get_small_birds_by_color_count_filters_by_wingspan(get_birds_mock):
     service = BirdColorsService()
 
     red_birds = service.get_small_birds_by_color_count("red")
@@ -24,11 +24,11 @@ def test_get_small_birds_by_color_count_filters_by_wingspan():
 # In order to do a more through test, we can do a deeper integegration test
 # and patch the db itself. Now we're actually testing that birds get filtered out.
 # However by doing so we've coupled our BirdColorsService test to an implementation detail of the BirdService
-@patch("pyact.birds.get_from_db", returns=[
+@patch("pyact.birds.get_from_db", return_value=[
     Bird(species="peregrine_falcon", count=5, wingspan_cm=110, colors=["gray", "white"]),
     Bird(species="ruby_throated_hummingbird", count=18, wingspan_cm=11, colors=["green", "red"]),
 ])
-def test_get_small_birds_by_color_count_filters_by_wingspan_deeper_integration():
+def test_get_small_birds_by_color_count_filters_by_wingspan_deeper_integration(get_from_db_mock):
     service = BirdColorsService()
 
     red_birds = service.get_small_birds_by_color_count("red")

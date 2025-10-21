@@ -6,7 +6,7 @@ from pyact.birds import Bird, BirdService
 from unittest.mock import patch
 
 
-@patch("pyact.birds.get_from_db", returns=[
+@patch("pyact.birds.get_from_db", return_value=[
     Bird(species="peregrine_falcon", count=5, wingspan_cm=110, colors=["gray", "white"]),
     Bird(species="whooping_crane", count=3, wingspan_cm=230, colors=["white", "black"]),
     Bird(species="ruby_throated_hummingbird", count=18, wingspan_cm=11, colors=["green", "red"]),
