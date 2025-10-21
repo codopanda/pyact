@@ -1,0 +1,25 @@
+{
+  "contracts": [
+    {
+      "consumer": "BirdColorsService",
+      "given": "There are birds with wingspans above and below 50",
+      "thing_to_mock": "pyact.colors.BirdService.get_birds",
+      "upon_receiving": {
+        "max_wingspan": 50
+      },
+      "verified": true,
+      "will_respond_with": [
+        {
+          "colors": [
+            "green",
+            "red"
+          ],
+          "count": 18,
+          "species": "ruby_throated_hummingbird",
+          "wingspan_cm": 11
+        }
+      ]
+    }
+  ],
+  "producer": "BirdsService"
+}
