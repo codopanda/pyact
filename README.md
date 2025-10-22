@@ -15,8 +15,8 @@ PYact is like pact except that Pact only does contract testing for services betw
 In a large organization integration tests can be the only effective way to make sure that code paths work between different services but there are many hurdles to this:
 
 - Integration tests take a long time
-- Because each service has it's own dependencies, it can be extremely difficult to do integration test only between the services that you care about. You'll have to mock additional things from other services you don't care about which means that you are now tightly coupling your test to the internal dependencies of other teams services.
-- Any integration test where mocks are used can become irrelevant as services changes and get updated. The Mock vs real implementations can drift
+- Any integration test where mocks are used can become irrelevant as the mocked services can change and get updated while the mock output stays the same. The Mock vs real implementations can drift
+- Because each service has it's own dependencies, it can be extremely difficult to do integration test only between the services that you care about. You'll have to mock additional things like internal database calls from other services that other teams may own which you don't - which means that your tests become highly coupled to the internal dependencies of other teams services.
 
 ## Examples
 
